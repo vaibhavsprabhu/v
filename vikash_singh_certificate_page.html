@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Certificate Verification</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #fff;
+      color: #20242c;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    .topbar {
+      height: 58px;
+      background: #090909;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 22px;
+      font-size: 15px;
+    }
+    .topbar .domain { font-size: 17px; letter-spacing: -.3px; }
+    .topbar .actions { display: flex; gap: 22px; align-items: center; font-size: 23px; }
+    main {
+      width: min(100% - 36px, 490px);
+      margin: 28px auto 60px;
+      text-align: center;
+    }
+    .success-icon {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      margin: 0 auto 34px;
+      background: #82c8b0;
+      border: 9px solid #eef8f4;
+      display: grid;
+      place-items: center;
+      color: white;
+      font-size: 48px;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .success-text {
+      color: #4e9b80;
+      font-size: 19px;
+      font-weight: 700;
+      margin: 0 0 52px;
+    }
+    .short-rule {
+      width: 68px;
+      height: 4px;
+      border-radius: 4px;
+      background: #3989bd;
+      margin: 0 auto 23px;
+    }
+    h1 {
+      font-size: clamp(25px, 5vw, 34px);
+      line-height: 1.15;
+      margin: 0 0 25px;
+      font-weight: 750;
+      letter-spacing: .2px;
+    }
+    .long-rule {
+      width: 105px;
+      height: 3px;
+      background: #438bb5;
+      margin: 0 auto 36px;
+    }
+    .details {
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 3px 16px rgba(0,0,0,.08);
+      text-align: left;
+      margin: 0 auto 48px;
+      background: #fff;
+    }
+    .detail-row {
+      display: grid;
+      grid-template-columns: 44% 56%;
+      min-height: 72px;
+      border-bottom: 1px solid #e7e7e7;
+    }
+    .detail-row:last-child { border-bottom: 0; }
+    .label, .value {
+      display: flex;
+      align-items: center;
+      padding: 20px 26px;
+      font-size: 17px;
+      line-height: 1.45;
+    }
+    .label {
+      background: #fafbfc;
+      border-right: 1px solid #e5e5e5;
+      font-weight: 700;
+    }
+    .value { color: #666; }
+    .verify-button {
+      display: inline-block;
+      width: 100%;
+      max-width: 480px;
+      border: 0;
+      border-radius: 6px;
+      padding: 16px 20px;
+      color: #fff;
+      font-size: 21px;
+      line-height: 1.25;
+      background: linear-gradient(105deg, #54b9e9, #4c63ce);
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .verify-button:hover { filter: brightness(.97); }
+    @media (max-width: 420px) {
+      main { margin-top: 24px; }
+      .detail-row { grid-template-columns: 42% 58%; }
+      .label, .value { padding: 17px 14px; font-size: 15px; }
+      .success-text { font-size: 17px; margin-bottom: 44px; }
+      .details { margin-bottom: 40px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <span>11:43</span>
+    <span class="domain">learningportal.example</span>
+    <span class="actions" aria-hidden="true"><span>⌁</span><span>⋮</span></span>
+  </header>
+
+  <main>
+    <div class="success-icon" aria-label="Verified">✓</div>
+    <p class="success-text">Certificate Successfully Verified</p>
+
+    <div class="short-rule"></div>
+    <h1>CERTIFICATE DETAILS</h1>
+    <div class="long-rule"></div>
+
+    <section class="details" aria-label="Certificate details">
+      <div class="detail-row">
+        <div class="label">Issued To</div>
+        <div class="value">Vikash Singh</div>
+      </div>
+      <div class="detail-row">
+        <div class="label">Course Name</div>
+        <div class="value">Learning Java 9 - Functional Programming</div>
+      </div>
+      <div class="detail-row">
+        <div class="label">Completed On</div>
+        <div class="value">Wed Dec 02 2026</div>
+      </div>
+      <div class="detail-row">
+        <div class="label">Issuance Date</div>
+        <div class="value">Thu Dec 03 2026</div>
+      </div>
+    </section>
+
+    <button class="verify-button" type="button" onclick="alert('Enter a certificate ID on your official verification portal to verify another certificate.')">
+      Verify Another<br />Certificate
+    </button>
+  </main>
+</body>
+</html>
